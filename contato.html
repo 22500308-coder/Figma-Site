@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato - Clínica Sete Passo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #1a2847;
+            --gold: #d4a574;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --dark-gray: #666666;
+            --border-gray: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--navy);
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 50;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+
+        .logo-text h1 {
+            font-size: 1.25rem;
+            color: var(--navy);
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--navy);
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        button:hover {
+            box-shadow: 0 4px 12px rgba(212, 165, 116, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 3rem 2rem;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--navy) 0%, #0f1419 100%);
+            color: var(--white);
+            padding: 4rem 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-section p {
+            font-size: 1.125rem;
+            color: #ccc;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-info h2 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--navy);
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--gold);
+            flex-shrink: 0;
+            margin-top: 0.25rem;
+        }
+
+        .contact-text p {
+            font-size: 0.75rem;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-text span {
+            color: var(--dark-gray);
+            font-size: 0.875rem;
+        }
+
+        /* Form */
+        .form-container {
+            background: var(--light-gray);
+            border-radius: 0.5rem;
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--navy);
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-gray);
+            border-radius: 0.5rem;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.875rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-submit {
+            width: 100%;
+            background: var(--navy);
+            color: var(--white);
+            padding: 0.75rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 0.75rem;
+        }
+
+        .form-submit:hover {
+            box-shadow: 0 4px 12px rgba(26, 40, 71, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .form-disclaimer {
+            font-size: 0.75rem;
+            color: #999;
+            text-align: center;
+        }
+
+        /* Map Section */
+        .map-section {
+            margin-top: 3rem;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .map-placeholder {
+            background: linear-gradient(135deg, var(--navy) 0%, #0f1419 100%);
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .map-placeholder p {
+            font-size: 1.125rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            color: #999;
+            padding: 3rem 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1280px;
+            margin: 0 auto 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--white);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a {
+            color: #999;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-section h1 {
+                font-size: 1.5rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <div class="logo-text">
+                    <h1>Clínica Sete Passo</h1>
+                    <p>ESTÉTICA AVANÇADA</p>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="tratamentos.html">Tratamentos</a></li>
+                <li><a href="equipe.html">Equipe</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+            <button>AGENDAR</button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <section class="hero-section">
+            <h1>Entre em Contato</h1>
+            <p>Estamos aqui para responder suas dúvidas</p>
+        </section>
+
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h2>Informações de Contato</h2>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-text">
+                        <p>ENDEREÇO</p>
+                        <span>Av. Paulista, 1578<br>Bela Vista, São Paulo - SP<br>CEP 01311-100</span>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div class="contact-text">
+                        <p>TELEFONE / WHATSAPP</p>
+                        <span>(11) 99999-8888</span>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    <div class="contact-text">
+                        <p>E-MAIL</p>
+                        <span>contato@clinicasetepasso.com.br</span>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">🕐</div>
+                    <div class="contact-text">
+                        <p>HORÁRIO DE ATENDIMENTO</p>
+                        <span>
+                            Segunda a Sexta: 8h às 20h<br>
+                            Sábado: 8h às 15h<br>
+                            Domingo: Fechado
+                        </span>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">⏱️</div>
+                    <div class="contact-text">
+                        <p>TEMPO DE RESPOSTA</p>
+                        <span>Respondemos em até 2 horas em dias úteis</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-container">
+                <h2 style="font-size: 1.25rem; margin-bottom: 1.5rem; color: var(--navy);">Formulário de Contato</h2>
+                <form>
+                    <div class="form-group">
+                        <label>Seu nome completo *</label>
+                        <input type="text" placeholder="Digite seu nome" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Telefone / WhatsApp *</label>
+                        <input type="tel" placeholder="(11) 99999-0000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>E-mail *</label>
+                        <input type="email" placeholder="seu@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tratamento de interesse *</label>
+                        <select required>
+                            <option>Selecione um tratamento</option>
+                            <option>Harmonização Facial</option>
+                            <option>Laser Fracionado</option>
+                            <option>Criolipólise</option>
+                            <option>Peeling Químico</option>
+                            <option>Bioestimuladores</option>
+                            <option>Radiofrequência</option>
+                            <option>Outro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mensagem *</label>
+                        <textarea placeholder="Descreva suas principais preocupações ou dúvidas..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="form-submit">ENVIAR MENSAGEM</button>
+                    <p class="form-disclaimer">Seus dados estão protegidos pela LGPD. Não compartilhamos informações com terceiros.</p>
+                </form>
+            </div>
+        </div>
+
+        <section class="map-section">
+            <div class="map-placeholder">
+                <div>
+                    <p>📍 Av. Paulista, 1578 — Bela Vista, São Paulo</p>
+                    <p style="font-size: 0.875rem; margin-top: 1rem; color: #ccc;">Mapa interativo — Clique para abrir no Google Maps</p>
+                </div>
+            </div>
+        </section>
+
+        <section style="background: var(--light-gray); padding: 2rem; border-radius: 0.5rem; margin: 3rem 0; text-align: center;">
+            <h2 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--navy);">Agende sua consulta gratuita</h2>
+            <p style="color: var(--dark-gray); margin-bottom: 1.5rem;">Conheça nossos especialistas e descubra qual tratamento é ideal para você.</p>
+            <button style="padding: 1rem 2rem; font-size: 1rem;">AGENDAR AGORA</button>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Clínica Sete Passo</h3>
+                <p><strong>ESTÉTICA AVANÇADA</strong></p>
+                <p>Referência em estética médica e bem-estar em São Paulo.</p>
+            </div>
+            <div class="footer-section">
+                <h3>NAVEGAÇÃO</h3>
+                <ul style="list-style: none;">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="sobre.html">Sobre</a></li>
+                    <li><a href="tratamentos.html">Tratamentos</a></li>
+                    <li><a href="equipe.html">Equipe</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>CONTATO</h3>
+                <ul style="list-style: none;">
+                    <li>Av. Paulista, 1578</li>
+                    <li>Bela Vista — SP</li>
+                    <li style="margin-top: 1rem;"><strong>(11) 99999-8888</strong></li>
+                    <li><a href="mailto:contato@clinicasetepasso.com.br">contato@clinicasetepasso.com.br</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>REDES SOCIAIS</h3>
+                <ul style="list-style: none;">
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">WhatsApp</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Clínica Sete Passo. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

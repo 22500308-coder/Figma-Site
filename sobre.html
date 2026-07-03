@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre - Clínica Sete Passo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #1a2847;
+            --gold: #d4a574;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --dark-gray: #666666;
+            --border-gray: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--navy);
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 50;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+
+        .logo-text h1 {
+            font-size: 1.25rem;
+            color: var(--navy);
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--navy);
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        button:hover {
+            box-shadow: 0 4px 12px rgba(212, 165, 116, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 3rem 2rem;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--navy) 0%, #0f1419 100%);
+            color: var(--white);
+            padding: 4rem 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-section p {
+            font-size: 1.125rem;
+            color: #ccc;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .content-grid img {
+            width: 100%;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .content-text h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--navy);
+        }
+
+        .content-text p {
+            color: var(--dark-gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .values-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .value-item {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .value-icon {
+            font-size: 1.5rem;
+            color: var(--gold);
+            flex-shrink: 0;
+        }
+
+        .value-content h3 {
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .value-content p {
+            font-size: 0.875rem;
+            color: #999;
+            margin: 0;
+        }
+
+        /* Timeline */
+        .timeline {
+            margin: 3rem 0;
+        }
+
+        .timeline h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--navy);
+        }
+
+        .timeline-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .timeline-item {
+            background: var(--light-gray);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            border-left: 4px solid var(--gold);
+        }
+
+        .timeline-year {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item h3 {
+            font-size: 1.125rem;
+            color: var(--navy);
+            margin-bottom: 0.75rem;
+        }
+
+        .timeline-item p {
+            font-size: 0.875rem;
+            color: var(--dark-gray);
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            color: #999;
+            padding: 3rem 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1280px;
+            margin: 0 auto 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--white);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a {
+            color: #999;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-section h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <div class="logo-text">
+                    <h1>Clínica Sete Passo</h1>
+                    <p>ESTÉTICA AVANÇADA</p>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="tratamentos.html">Tratamentos</a></li>
+                <li><a href="equipe.html">Equipe</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+            <button>AGENDAR</button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <section class="hero-section">
+            <h1>Sobre a Clínica Sete Passo</h1>
+            <p>Mais de 12 anos dedicados à excelência em estética avançada</p>
+        </section>
+
+        <section class="content-grid">
+            <div>
+                <img src="https://images.unsplash.com/photo-1643684391140-c5056cfd3436?w=600&h=750&fit=crop&auto=format" alt="Clínica Sete Passo">
+            </div>
+            <div class="content-text">
+                <h2>Nossa História</h2>
+                <p>A Clínica Sete Passo nasceu da paixão pela beleza e pelo cuidado humano. Há mais de 12 anos, oferecemos tratamentos estéticos de alta performance em um ambiente acolhedor e sofisticado, onde cada detalhe é pensado para proporcionar a melhor experiência possível.</p>
+                <p>Nossa missão é unir ciência e arte para realçar a beleza natural de cada paciente, promovendo autoestima e qualidade de vida com segurança, ética e resultados comprovados.</p>
+                <p>Somos referência em São Paulo por nossa excelência técnica, tecnologia premium e compromisso genuíno com o bem-estar de nossos pacientes.</p>
+            </div>
+        </section>
+
+        <section class="values-list">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h2 style="font-size: 2rem; color: var(--navy);">Nossos Valores</h2>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <div class="value-item">
+                    <div class="value-icon">✦</div>
+                    <div class="value-content">
+                        <h3>Excelência Técnica</h3>
+                        <p>Profissionais altamente qualificados e atualizados com as melhores técnicas do mercado.</p>
+                    </div>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">◈</div>
+                    <div class="value-content">
+                        <h3>Tecnologia Premium</h3>
+                        <p>Equipamentos de última geração para resultados precisos, seguros e duradouros.</p>
+                    </div>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">◇</div>
+                    <div class="value-content">
+                        <h3>Cuidado Personalizado</h3>
+                        <p>Cada tratamento é desenvolvido exclusivamente para o perfil e as necessidades do paciente.</p>
+                    </div>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">△</div>
+                    <div class="value-content">
+                        <h3>Ética e Segurança</h3>
+                        <p>Todos os procedimentos seguem protocolos rigorosos de segurança e conformidade regulatória.</p>
+                    </div>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">◌</div>
+                    <div class="value-content">
+                        <h3>Inovação Contínua</h3>
+                        <p>Investimento constante em novas tecnologias e aperfeiçoamento de técnicas.</p>
+                    </div>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">◉</div>
+                    <div class="value-content">
+                        <h3>Satisfação do Paciente</h3>
+                        <p>Seu bem-estar e satisfação são nossa prioridade máxima.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="timeline">
+            <h2>Nossa Trajetória</h2>
+            <div class="timeline-items">
+                <div class="timeline-item">
+                    <div class="timeline-year">2012</div>
+                    <h3>Fundação</h3>
+                    <p>Inauguração da primeira clínica com visão de excelência em estética avançada.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2015</div>
+                    <h3>Expansão</h3>
+                    <p>Ampliação das instalações e incorporação de novas tecnologias.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2018</div>
+                    <h3>Reconhecimento</h3>
+                    <p>Certificação internacional e prêmios de excelência em estética.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2021</div>
+                    <h3>Inovação</h3>
+                    <p>Implementação de protocolos de última geração em harmonização facial.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2023</div>
+                    <h3>Liderança</h3>
+                    <p>Reconhecimento como Top Clínica 2024 pela excelência em resultados.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2024</div>
+                    <h3>Futuro</h3>
+                    <p>Continuamos inovando para oferecer o melhor em estética avançada.</p>
+                </div>
+            </div>
+        </section>
+
+        <section style="background: var(--light-gray); padding: 2rem; border-radius: 0.5rem; margin: 3rem 0; text-align: center;">
+            <h2 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--navy);">Estatísticas</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--gold);">12+</div>
+                    <p style="color: var(--dark-gray);">Anos de experiência</p>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--gold);">8.500+</div>
+                    <p style="color: var(--dark-gray);">Pacientes atendidos</p>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--gold);">98%</div>
+                    <p style="color: var(--dark-gray);">Taxa de satisfação</p>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--gold);">50+</div>
+                    <p style="color: var(--dark-gray);">Procedimentos oferecidos</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Clínica Sete Passo</h3>
+                <p><strong>ESTÉTICA AVANÇADA</strong></p>
+                <p>Referência em estética médica e bem-estar em São Paulo.</p>
+            </div>
+            <div class="footer-section">
+                <h3>NAVEGAÇÃO</h3>
+                <ul style="list-style: none;">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="sobre.html">Sobre</a></li>
+                    <li><a href="tratamentos.html">Tratamentos</a></li>
+                    <li><a href="equipe.html">Equipe</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>CONTATO</h3>
+                <ul style="list-style: none;">
+                    <li>Av. Paulista, 1578</li>
+                    <li>Bela Vista — SP</li>
+                    <li style="margin-top: 1rem;"><strong>(11) 99999-8888</strong></li>
+                    <li><a href="mailto:contato@clinicasetepasso.com.br">contato@clinicasetepasso.com.br</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Clínica Sete Passo. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

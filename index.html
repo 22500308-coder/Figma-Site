@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica Sete Passo - Estética Avançada</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #1a2847;
+            --gold: #d4a574;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --dark-gray: #666666;
+            --border-gray: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--navy);
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 50;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+
+        .logo-text h1 {
+            font-size: 1.25rem;
+            color: var(--navy);
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--navy);
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        .btn-gold:hover {
+            box-shadow: 0 4px 12px rgba(212, 165, 116, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-navy {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .btn-navy:hover {
+            box-shadow: 0 4px 12px rgba(26, 40, 71, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(135deg, var(--navy) 0%, #0f1419 100%);
+            color: var(--white);
+            padding: 5rem 2rem;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .hero-text p {
+            color: var(--gold);
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-text h1 .italic {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-text > p {
+            color: #ccc;
+            font-size: 1.125rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .stat-label {
+            color: #999;
+            font-size: 0.875rem;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 0.5rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .badge {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 1.5rem;
+            background: var(--white);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .badge-label {
+            font-size: 0.75rem;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .badge-title {
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .stars {
+            display: flex;
+            gap: 0.25rem;
+            color: var(--gold);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .section-divider {
+            text-align: center;
+            margin: 4rem 0;
+        }
+
+        .divider-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .divider-line::before,
+        .divider-line::after {
+            content: '';
+            width: 3rem;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .divider-icon {
+            color: var(--gold);
+            font-size: 1.5rem;
+        }
+
+        /* Sobre Section */
+        .sobre {
+            background: var(--white);
+        }
+
+        .section-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-content img {
+            width: 100%;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .section-text h2 {
+            font-size: 2.25rem;
+            margin-bottom: 1.5rem;
+            color: var(--navy);
+        }
+
+        .section-text p {
+            color: var(--dark-gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .values {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .value {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .value-icon {
+            font-size: 1.5rem;
+            color: var(--gold);
+            flex-shrink: 0;
+        }
+
+        .value-content h3 {
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .value-content p {
+            font-size: 0.875rem;
+            color: #999;
+            margin: 0;
+        }
+
+        /* Tratamentos */
+        .tratamentos {
+            background: var(--light-gray);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-header h2 {
+            font-size: 2.25rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--dark-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .tratamentos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1280px;
+            margin: 0 auto 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            color: var(--gold);
+        }
+
+        .card-category {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            color: var(--navy);
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            font-size: 0.875rem;
+            color: var(--dark-gray);
+            margin-bottom: 1rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            background: var(--light-gray);
+            color: var(--navy);
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 2rem;
+        }
+
+        .card-footer {
+            border-top: 1px solid var(--border-gray);
+            padding-top: 1rem;
+        }
+
+        .card-footer p {
+            font-size: 0.75rem;
+            color: #999;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .card-footer strong {
+            color: var(--navy);
+        }
+
+        /* Equipe */
+        .equipe {
+            background: var(--white);
+        }
+
+        .equipe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .team-member img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .team-member h3 {
+            font-size: 1.5rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .team-role {
+            font-size: 0.875rem;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .team-bio {
+            font-size: 0.875rem;
+            color: var(--dark-gray);
+            margin-bottom: 1rem;
+        }
+
+        .team-footer {
+            border-top: 1px solid var(--border-gray);
+            padding-top: 1rem;
+        }
+
+        .team-crm {
+            font-size: 0.75rem;
+            color: #999;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-specialties {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        /* Antes e Depois */
+        .antes-depois {
+            background: var(--light-gray);
+        }
+
+        .before-after-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .before-after-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.5rem;
+            cursor: pointer;
+        }
+
+        .before-after-container img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .before-label, .after-label {
+            position: absolute;
+            background: rgba(255,255,255,0.9);
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.25rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .before-label {
+            top: 1rem;
+            left: 1rem;
+        }
+
+        .after-label {
+            top: 1rem;
+            right: 1rem;
+        }
+
+        .case-info {
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .case-info h3 {
+            font-size: 1.125rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .case-info p {
+            font-size: 0.875rem;
+            color: var(--dark-gray);
+        }
+
+        /* Depoimentos */
+        .depoimentos {
+            background: var(--white);
+        }
+
+        .testimonial-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            border-radius: 0.5rem;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .stars-testimonial {
+            display: flex;
+            gap: 0.25rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .testimonial-text {
+            font-size: 1.125rem;
+            color: var(--dark-gray);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .nav-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--gold);
+            background: transparent;
+            color: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        .dots {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: var(--gold);
+            width: 32px;
+            border-radius: 4px;
+        }
+
+        /* Contato */
+        .contato {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .contato-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .contato-info h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .contato-info > p {
+            color: #ccc;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
+            color: var(--gold);
+            flex-shrink: 0;
+            margin-top: 0.25rem;
+        }
+
+        .contact-text p {
+            font-size: 0.75rem;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-text span {
+            color: #ccc;
+        }
+
+        .form-container {
+            background: var(--white);
+            border-radius: 0.5rem;
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--navy);
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-gray);
+            border-radius: 0.5rem;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.875rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-submit {
+            width: 100%;
+            background: var(--navy);
+            color: var(--white);
+            padding: 0.75rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 0.75rem;
+        }
+
+        .form-submit:hover {
+            box-shadow: 0 4px 12px rgba(26, 40, 71, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .form-disclaimer {
+            font-size: 0.75rem;
+            color: #999;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            color: #999;
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1280px;
+            margin: 0 auto 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--white);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p {
+            font-size: 0.875rem;
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #999;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.875rem;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .section-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contato-content {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .tratamentos-grid,
+            .equipe-grid,
+            .before-after-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <div class="logo-text">
+                    <h1>Clínica Sete Passo</h1>
+                    <p>ESTÉTICA AVANÇADA</p>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#tratamentos">Tratamentos</a></li>
+                <li><a href="#equipe">Equipe</a></li>
+                <li><a href="#antes-depois">Antes e Depois</a></li>
+                <li><a href="#depoimentos">Depoimentos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <button class="btn-gold">AGENDAR</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <p>— CLÍNICA DE ESTÉTICA AVANÇADA</p>
+                <h1>Realce sua beleza <span class="italic">com confiança</span></h1>
+                <p>Tratamentos estéticos de alta performance com tecnologia de ponta e uma equipe especializada dedicada ao seu bem-estar e à sua autoestima.</p>
+                <div class="hero-buttons">
+                    <button class="btn-gold">AGENDAR CONSULTA</button>
+                    <button class="btn-outline">NOSSOS TRATAMENTOS</button>
+                </div>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-number">12+</div>
+                        <div class="stat-label">Anos de experiência</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">8.500+</div>
+                        <div class="stat-label">Pacientes atendidos</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Satisfação</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1761718210055-e83ca7e2c9ad?w=600&h=800&fit=crop&auto=format" alt="Tratamento estético profissional">
+                <div class="badge">
+                    <div class="badge-label">RECONHECIMENTO</div>
+                    <div class="badge-title">Top Clínica 2024</div>
+                    <div class="stars">★ ★ ★ ★ ★</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divisor -->
+    <div class="section-divider">
+        <div class="divider-line">
+            <div></div>
+            <div class="divider-icon">◆</div>
+            <div></div>
+        </div>
+    </div>
+
+    <!-- Sobre Section -->
+    <section class="sobre" id="sobre">
+        <div class="section-content">
+            <div>
+                <img src="https://images.unsplash.com/photo-1643684391140-c5056cfd3436?w=600&h=750&fit=crop&auto=format" alt="Atendimento na clínica">
+            </div>
+            <div class="section-text">
+                <p style="color: var(--gold); font-size: 0.875rem;">12+</p>
+                <p style="color: var(--dark-gray); font-size: 0.875rem;">Anos de excelência</p>
+                <h2>Uma clínica pensada para o seu bem-estar</h2>
+                <p>A Clínica Sete Passo nasceu da paixão pela beleza e pelo cuidado humano. Há mais de 12 anos, oferecemos tratamentos estéticos de alta performance em um ambiente acolhedor e sofisticado, onde cada detalhe é pensado para proporcionar a melhor experiência possível.</p>
+                <p>Nossa missão é unir ciência e arte para realçar a beleza natural de cada paciente, promovendo autoestima e qualidade de vida com segurança, ética e resultados comprovados.</p>
+                <div class="values">
+                    <div class="value">
+                        <div class="value-icon">✦</div>
+                        <div class="value-content">
+                            <h3>Excelência Técnica</h3>
+                            <p>Profissionais altamente qualificados e atualizados com as melhores técnicas do mercado.</p>
+                        </div>
+                    </div>
+                    <div class="value">
+                        <div class="value-icon">◈</div>
+                        <div class="value-content">
+                            <h3>Tecnologia Premium</h3>
+                            <p>Equipamentos de última geração para resultados precisos, seguros e duradouros.</p>
+                        </div>
+                    </div>
+                    <div class="value">
+                        <div class="value-icon">◇</div>
+                        <div class="value-content">
+                            <h3>Cuidado Personalizado</h3>
+                            <p>Cada tratamento é desenvolvido exclusivamente para o perfil e as necessidades do paciente.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divisor -->
+    <div class="section-divider">
+        <div class="divider-line">
+            <div></div>
+            <div class="divider-icon">◆</div>
+            <div></div>
+        </div>
+    </div>
+
+    <!-- Tratamentos Section -->
+    <section class="tratamentos" id="tratamentos">
+        <div class="section-header">
+            <h2>Soluções para cada necessidade</h2>
+            <p>Protocolos exclusivos desenvolvidos por especialistas para entregar resultados visíveis, seguros e duradouros.</p>
+        </div>
+        <div class="tratamentos-grid">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">◈</div>
+                    <div class="card-category">FACIAL</div>
+                </div>
+                <h3>Harmonização Facial</h3>
+                <p>Procedimento personalizado que restaura o equilíbrio e a harmonia dos traços faciais com técnicas minimamente invasivas.</p>
+                <div class="tags">
+                    <span class="tag">Botox</span>
+                    <span class="tag">Filler</span>
+                    <span class="tag">Bioestimulador</span>
+                </div>
+                <div class="card-footer">
+                    <p>Duração estimada</p>
+                    <strong>60–90 min</strong>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">◉</div>
+                    <div class="card-category">LASER</div>
+                </div>
+                <h3>Laser Fracionado</h3>
+                <p>Renovação profunda da pele com tecnologia laser de última geração, eficaz no tratamento de manchas, rugas e cicatrizes.</p>
+                <div class="tags">
+                    <span class="tag">Rejuvenescimento</span>
+                    <span class="tag">Manchas</span>
+                    <span class="tag">Poros</span>
+                </div>
+                <div class="card-footer">
+                    <p>Duração estimada</p>
+                    <strong>45–60 min</strong>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">◇</div>
+                    <div class="card-category">CORPORAL</div>
+                </div>
+                <h3>Criolipólise</h3>
+                <p>Eliminação definitiva de gordura localizada através do resfriamento controlado, sem cirurgia e sem recuperação.</p>
+                <div class="tags">
+                    <span class="tag">Gordura localizada</span>
+                    <span class="tag">Não invasivo</span>
+                    <span class="tag">Definitivo</span>
+                </div>
+                <div class="card-footer">
+                    <p>Duração estimada</p>
+                    <strong>50 min por área</strong>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">✦</div>
+                    <div class="card-category">SKINCARE</div>
+                </div>
+                <h3>Peeling Químico</h3>
+                <p>Tratamento de renovação celular que melhora textura, uniformidade e luminosidade da pele com ácidos de alta performance.</p>
+                <div class="tags">
+                    <span class="tag">Luminosidade</span>
+                    <span class="tag">Textura</span>
+                    <span class="tag">Manchas</span>
+                </div>
+                <div class="card-footer">
+                    <p>Duração estimada</p>
+                    <strong>30–45 min</strong>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">◌</div>
+                    <div class="card-category">INJETÁVEL</div>
+                </div>
+                <h3>Bioestimuladores</h3>
+                <p>Estimulação natural da produção de colágeno para firmeza e rejuvenescimento progressivo e duradouro.</p>
+                <div class="tags">
+                    <span class="tag">Colágeno</span>
+                    <span class="tag">Firmeza</span>
+                    <span class="tag">Natural</span>
+                </div>
+                <div class="card-footer">
+                    <p>Duração estimada</p>
+                    <strong>30 min</strong>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">△</div>
+                    <div class="card-category">CORPORAL</div>
+                </div>
+                <h3>Radiofrequência</h3>
+                <p>Tecnologia de ultrassom microfocado para lifting não cirúrgico, flacidez e contorno facial e corporal.</p>
+                <div class="tags">
+                    <span class="tag">Lifting</span>
+                    <span class="tag">Flacidez</span>
+                    <span class="tag">Contorno</span>
+                </div>
+                <div class="card-footer">
+                    <p>Duração estimada</p>
+                    <strong>60–80 min</strong>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 2rem;">
+            <button class="btn-gold">AGENDAR AVALIAÇÃO GRATUITA</button>
+        </div>
+    </section>
+
+    <!-- Divisor -->
+    <div class="section-divider">
+        <div class="divider-line">
+            <div></div>
+            <div class="divider-icon">◆</div>
+            <div></div>
+        </div>
+    </div>
+
+    <!-- Equipe Section -->
+    <section class="equipe" id="equipe">
+        <div class="section-header">
+            <h2>Especialistas comprometidos com você</h2>
+            <p>Nossa equipe é formada por profissionais certificados, em constante atualização, para oferecer o melhor da medicina estética.</p>
+        </div>
+        <div class="equipe-grid">
+            <div class="team-member">
+                <img src="https://images.unsplash.com/photo-1728463087277-97c8d8c7b6a4?w=400&h=500&fit=crop&auto=format&face" alt="Dra. Sofia Mendes">
+                <h3>Dra. Sofia Mendes</h3>
+                <div class="team-role">Diretora Clínica · Dermatologista</div>
+                <p class="team-bio">Especialista em dermatologia estética pela USP com fellowship em harmonização facial em Paris.</p>
+                <div class="team-footer">
+                    <div class="team-crm">CRM-SP 123.456</div>
+                    <div class="team-specialties">Harmonização · Laser</div>
+                </div>
+            </div>
+
+            <div class="team-member">
+                <img src="https://images.unsplash.com/photo-1612363584451-cd060fb62018?w=400&h=500&fit=crop&auto=format" alt="Dr. Rafael Costa">
+                <h3>Dr. Rafael Costa</h3>
+                <div class="team-role">Cirurgião Plástico</div>
+                <p class="team-bio">Membro da Sociedade Brasileira de Cirurgia Plástica, com mais de 15 anos de atuação em estética avançada.</p>
+                <div class="team-footer">
+                    <div class="team-crm">CRM-SP 234.567</div>
+                    <div class="team-specialties">Procedimentos Cirúrgicos</div>
+                </div>
+            </div>
+
+            <div class="team-member">
+                <img src="https://images.unsplash.com/photo-1702312686957-572286d28e11?w=400&h=500&fit=crop&auto=format" alt="Dra. Ana Carvalho">
+                <h3>Dra. Ana Carvalho</h3>
+                <div class="team-role">Biomédica Esteta</div>
+                <p class="team-bio">Especialista em protocolos corporais e faciais não invasivos, com formação em Paris e São Paulo.</p>
+                <div class="team-footer">
+                    <div class="team-crm">CRBM 45.678</div>
+                    <div class="team-specialties">Corporal · Skincare</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divisor -->
+    <div class="section-divider">
+        <div class="divider-line">
+            <div></div>
+            <div class="divider-icon">◆</div>
+            <div></div>
+        </div>
+    </div>
+
+    <!-- Antes e Depois Section -->
+    <section class="antes-depois" id="antes-depois">
+        <div class="section-header">
+            <h2>Antes e Depois</h2>
+            <p>Resultados reais de nossos pacientes demonstram a eficácia dos nossos tratamentos.</p>
+        </div>
+        <div class="before-after-grid">
+            <div>
+                <div class="before-after-container">
+                    <img src="https://images.unsplash.com/photo-1604073788733-f01b27fe34cd?w=600&h=700&fit=crop&auto=format" alt="Antes">
+                    <div class="before-label">Antes</div>
+                    <div class="after-label">Depois</div>
+                </div>
+                <div class="case-info">
+                    <h3>Harmonização Facial</h3>
+                    <p>3 sessões · 45 dias</p>
+                </div>
+            </div>
+
+            <div>
+                <div class="before-after-container">
+                    <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600&h=700&fit=crop&auto=format" alt="Antes">
+                    <div class="before-label">Antes</div>
+                    <div class="after-label">Depois</div>
+                </div>
+                <div class="case-info">
+                    <h3>Peeling Químico</h3>
+                    <p>4 sessões · 60 dias</p>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 2rem;">
+            <p style="font-size: 0.75rem; color: #999;">* Resultados individuais podem variar. Imagens ilustrativas com consentimento.</p>
+        </div>
+    </section>
+
+    <!-- Divisor -->
+    <div class="section-divider">
+        <div class="divider-line">
+            <div></div>
+            <div class="divider-icon">◆</div>
+            <div></div>
+        </div>
+    </div>
+
+    <!-- Depoimentos Section -->
+    <section class="depoimentos" id="depoimentos">
+        <div class="section-header">
+            <h2>O que nossas pacientes dizem</h2>
+        </div>
+        <div class="testimonial-container">
+            <div class="testimonial-card">
+                <div class="stars-testimonial">★ ★ ★ ★ ★</div>
+                <p class="testimonial-text">"A Clínica Sete Passo transformou minha autoestima! Profissionais incríveis, ambiente acolhedor e resultados que superaram minhas expectativas."</p>
+                <p class="testimonial-author">Marina Silva</p>
+            </div>
+            <div class="testimonial-nav">
+                <button class="nav-btn">‹</button>
+                <div class="dots">
+                    <div class="dot active"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+                <button class="nav-btn">›</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divisor -->
+    <div class="section-divider">
+        <div class="divider-line">
+            <div></div>
+            <div class="divider-icon">◆</div>
+            <div></div>
+        </div>
+    </div>
+
+    <!-- Contato Section -->
+    <section class="contato" id="contato">
+        <div class="contato-content">
+            <div class="contato-info">
+                <h2>Entre em contato e descubra qual tratamento é ideal para você</h2>
+                <p>Nossa equipe responde em até 2 horas em dias úteis.</p>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-text">
+                        <p>ENDEREÇO</p>
+                        <span>Av. Paulista, 1578 — Bela Vista, São Paulo - SP</span>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div class="contact-text">
+                        <p>TELEFONE / WHATSAPP</p>
+                        <span>(11) 99999-8888</span>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    <div class="contact-text">
+                        <p>E-MAIL</p>
+                        <span>contato@clinicasetepasso.com.br</span>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">🕐</div>
+                    <div class="contact-text">
+                        <p>HORÁRIO DE ATENDIMENTO</p>
+                        <span>Seg–Sex 8h–20h<br>Sáb 8h–15h</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-container">
+                <form>
+                    <div class="form-group">
+                        <label>Seu nome completo</label>
+                        <input type="text" placeholder="Seu nome completo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Telefone</label>
+                        <input type="tel" placeholder="(11) 99999-0000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>E-mail</label>
+                        <input type="email" placeholder="seu@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tratamento de interesse</label>
+                        <select required>
+                            <option>Selecione um tratamento</option>
+                            <option>Harmonização Facial</option>
+                            <option>Laser Fracionado</option>
+                            <option>Criolipólise</option>
+                            <option>Peeling Químico</option>
+                            <option>Bioestimuladores</option>
+                            <option>Radiofrequência</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mensagem</label>
+                        <textarea placeholder="Descreva suas principais preocupações ou dúvidas..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="form-submit">SOLICITAR AGENDAMENTO</button>
+                    <p class="form-disclaimer">Seus dados estão protegidos pela LGPD. Não compartilhamos informações.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Clínica Sete Passo</h3>
+                <p><strong>ESTÉTICA AVANÇADA</strong></p>
+                <p>Referência em estética médica e bem-estar em São Paulo. Tecnologia premium, resultados comprovados.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>NAVEGAÇÃO</h3>
+                <ul>
+                    <li><a href="#sobre">Sobre a Clínica</a></li>
+                    <li><a href="#tratamentos">Tratamentos</a></li>
+                    <li><a href="#equipe">Nossa Equipe</a></li>
+                    <li><a href="#antes-depois">Antes e Depois</a></li>
+                    <li><a href="#depoimentos">Depoimentos</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>TRATAMENTOS</h3>
+                <ul>
+                    <li><a href="#tratamentos">Harmonização Facial</a></li>
+                    <li><a href="#tratamentos">Laser Fracionado</a></li>
+                    <li><a href="#tratamentos">Criolipólise</a></li>
+                    <li><a href="#tratamentos">Peeling Químico</a></li>
+                    <li><a href="#tratamentos">Bioestimuladores</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>CONTATO</h3>
+                <ul>
+                    <li>Av. Paulista, 1578</li>
+                    <li>Bela Vista — SP</li>
+                    <li style="margin-top: 1rem;"><strong>(11) 99999-8888</strong></li>
+                    <li><a href="mailto:contato@clinicasetepasso.com.br">contato@clinicasetepasso.com.br</a></li>
+                    <li style="margin-top: 1rem;">Seg–Sex 8h–20h</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2024 Clínica Sete Passo. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

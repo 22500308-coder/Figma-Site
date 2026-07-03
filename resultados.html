@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antes e Depois - Clínica Sete Passo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #1a2847;
+            --gold: #d4a574;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --dark-gray: #666666;
+            --border-gray: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--navy);
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 50;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+
+        .logo-text h1 {
+            font-size: 1.25rem;
+            color: var(--navy);
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--navy);
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        button:hover {
+            box-shadow: 0 4px 12px rgba(212, 165, 116, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 3rem 2rem;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--navy) 0%, #0f1419 100%);
+            color: var(--white);
+            padding: 4rem 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-section p {
+            font-size: 1.125rem;
+            color: #ccc;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .result-card {
+            background: var(--white);
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .result-card:hover {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .result-image-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .result-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .before-label, .after-label {
+            position: absolute;
+            background: rgba(255,255,255,0.95);
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.25rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .before-label {
+            top: 1rem;
+            left: 1rem;
+        }
+
+        .after-label {
+            top: 1rem;
+            right: 1rem;
+        }
+
+        .result-content {
+            padding: 2rem;
+        }
+
+        .result-card h3 {
+            font-size: 1.25rem;
+            color: var(--navy);
+            margin-bottom: 0.75rem;
+        }
+
+        .result-duration {
+            font-size: 0.875rem;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .result-description {
+            font-size: 0.875rem;
+            color: var(--dark-gray);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            color: #999;
+            padding: 3rem 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1280px;
+            margin: 0 auto 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--white);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a {
+            color: #999;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-section h1 {
+                font-size: 1.5rem;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <div class="logo-text">
+                    <h1>Clínica Sete Passo</h1>
+                    <p>ESTÉTICA AVANÇADA</p>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="tratamentos.html">Tratamentos</a></li>
+                <li><a href="equipe.html">Equipe</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+            <button>AGENDAR</button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <section class="hero-section">
+            <h1>Antes e Depois</h1>
+            <p>Resultados reais de nossos pacientes</p>
+        </section>
+
+        <div class="results-grid">
+            <div class="result-card">
+                <div class="result-image-container">
+                    <img src="https://images.unsplash.com/photo-1604073788733-f01b27fe34cd?w=600&h=700&fit=crop&auto=format" alt="Harmonização Facial" class="result-image">
+                    <div class="before-label">Antes</div>
+                    <div class="after-label">Depois</div>
+                </div>
+                <div class="result-content">
+                    <h3>Harmonização Facial</h3>
+                    <div class="result-duration">3 sessões · 45 dias</div>
+                    <p class="result-description">Restauração do equilíbrio facial com preenchimento estratégico e bioestimulador. Resultados naturais e progressivos que realçam a beleza original da paciente.</p>
+                </div>
+            </div>
+
+            <div class="result-card">
+                <div class="result-image-container">
+                    <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600&h=700&fit=crop&auto=format" alt="Peeling Químico" class="result-image">
+                    <div class="before-label">Antes</div>
+                    <div class="after-label">Depois</div>
+                </div>
+                <div class="result-content">
+                    <h3>Peeling Químico</h3>
+                    <div class="result-duration">4 sessões · 60 dias</div>
+                    <p class="result-description">Renovação profunda da pele com melhora significativa na textura, uniformidade e luminosidade. Redução de manchas e cicatrizes com protocolo customizado.</p>
+                </div>
+            </div>
+
+            <div class="result-card">
+                <div class="result-image-container">
+                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=700&fit=crop&auto=format" alt="Laser Fracionado" class="result-image">
+                    <div class="before-label">Antes</div>
+                    <div class="after-label">Depois</div>
+                </div>
+                <div class="result-content">
+                    <h3>Laser Fracionado</h3>
+                    <div class="result-duration">5 sessões · 90 dias</div>
+                    <p class="result-description">Rejuvenescimento completo com redução de rugas, manchas e cicatrizes. Pele mais firme, luminosa e com poros refinados através de tecnologia laser de ponta.</p>
+                </div>
+            </div>
+
+            <div class="result-card">
+                <div class="result-image-container">
+                    <img src="https://images.unsplash.com/photo-1576091160632-112991f93852?w=600&h=700&fit=crop&auto=format" alt="Radiofrequência" class="result-image">
+                    <div class="before-label">Antes</div>
+                    <div class="after-label">Depois</div>
+                </div>
+                <div class="result-content">
+                    <h3>Radiofrequência</h3>
+                    <div class="result-duration">6 sessões · 120 dias</div>
+                    <p class="result-description">Lifting não cirúrgico com contração de colágeno e melhora da flacidez. Resultados progressivos que se consolidam ao longo de 4 meses.</p>
+                </div>
+            </div>
+
+            <div class="result-card">
+                <div class="result-image-container">
+                    <img src="https://images.unsplash.com/photo-1604073788733-f01b27fe34cd?w=600&h=700&fit=crop&auto=format" alt="Bioestimuladores" class="result-image">
+                    <div class="before-label">Antes</div>
+                    <div class="after-label">Depois</div>
+                </div>
+                <div class="result-content">
+                    <h3>Bioestimuladores</h3>
+                    <div class="result-duration">2 sessões · 180 dias</div>
+                    <p class="result-description">Estimulação natural de colágeno com resultados progressivos e duradouros. Melhora da firmeza, volume e qualidade geral da pele.</p>
+                </div>
+            </div>
+
+            <div class="result-card">
+                <div class="result-image-container">
+                    <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600&h=700&fit=crop&auto=format" alt="Criolipólise" class="result-image">
+                    <div class="before-label">Antes</div>
+                    <div class="after-label">Depois</div>
+                </div>
+                <div class="result-content">
+                    <h3>Criolipólise</h3>
+                    <div class="result-duration">1 sessão · 120 dias</div>
+                    <p class="result-description">Eliminação definitiva de gordura localizada sem cirurgia. Resultados progressivos com redução de até 25% da gordura tratada.</p>
+                </div>
+            </div>
+        </div>
+
+        <section style="background: var(--light-gray); padding: 2rem; border-radius: 0.5rem; text-align: center;">
+            <h2 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--navy);">Transforme sua aparência</h2>
+            <p style="color: var(--dark-gray); margin-bottom: 1.5rem;">Todos os resultados são reais e comprovados. Cada paciente é único e seus resultados podem variar.</p>
+            <p style="font-size: 0.875rem; color: #999; margin-bottom: 1.5rem;">* Imagens ilustrativas com consentimento dos pacientes. Resultados individuais podem variar conforme características pessoais.</p>
+            <button style="padding: 1rem 2rem; font-size: 1rem;">AGENDAR CONSULTA GRATUITA</button>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Clínica Sete Passo</h3>
+                <p><strong>ESTÉTICA AVANÇADA</strong></p>
+                <p>Referência em estética médica e bem-estar em São Paulo.</p>
+            </div>
+            <div class="footer-section">
+                <h3>NAVEGAÇÃO</h3>
+                <ul style="list-style: none;">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="sobre.html">Sobre</a></li>
+                    <li><a href="tratamentos.html">Tratamentos</a></li>
+                    <li><a href="equipe.html">Equipe</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>CONTATO</h3>
+                <ul style="list-style: none;">
+                    <li>Av. Paulista, 1578</li>
+                    <li>Bela Vista — SP</li>
+                    <li style="margin-top: 1rem;"><strong>(11) 99999-8888</strong></li>
+                    <li><a href="mailto:contato@clinicasetepasso.com.br">contato@clinicasetepasso.com.br</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Clínica Sete Passo. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
